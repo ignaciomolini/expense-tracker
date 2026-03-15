@@ -7,6 +7,7 @@ import { validateEmail } from "../../utils/helper";
 import axiosInstance from "../../utils/axiosInstance";
 import { API_PATHS } from "../../utils/apiPaths";
 import { UserContext } from "../../context/UserContext";
+import { setAuthCookie } from "../../utils/authUtils";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -20,11 +21,11 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     if (!validateEmail(email)) {
-      setError("Please enter a valid email address");
+      setError("Por favor ingresa un email válido");
       return;
     }
     if (!password) {
-      setError("Please enter the password");
+      setError("Por favor ingresa una contraseña");
       return;
     }
 
@@ -39,7 +40,7 @@ const Login = () => {
       const { token, user } = response.data;
 
       if (token) {
-        localStorage.setItem("token", token);
+        setAuthCookie(token);
         updateUser(user);
         navigate("/dashboard");
       }
@@ -47,7 +48,7 @@ const Login = () => {
       if (error.response && error.response.data.message) {
         setError(error.response.data.message);
       } else {
-        setError("Something went wrong. Please try again later.");
+        setError("Algo salió mal. Por favor intenta más tarde.");
       }
     }
   };
@@ -55,23 +56,23 @@ const Login = () => {
   return (
     <AuthLayout>
       <div className="lg:w-[70%] h-3/4 md:h-full flex flex-col justify-center">
-        <h3 className="text-xl font-semibold text-black">Welcome Back</h3>
+        <h3 className="text-xl font-semibold text-black">¡Bienvenido de nuevo!</h3>
         <p className="text-xs text-slate-700 mt-[5px] mb-6">
-          Please enter your details to log in.
+          Por favor ingresa tus datos para iniciar sesión.
         </p>
 
         <form onSubmit={handleLogin}>
           <Input
             type="text"
-            placeholder="john@example.com"
-            label="Email address"
+            placeholder="juan@ejemplo.com"
+            label="Dirección de correo"
             value={email}
             onChange={({ target }) => setEmail(target.value)}
           />
           <Input
             type="password"
-            placeholder="Min 8 Characters"
-            label="Password"
+            placeholder="Min 8 caracteres"
+            label="Contraseña"
             value={password}
             onChange={({ target }) => setPassword(target.value)}
           />
@@ -79,16 +80,16 @@ const Login = () => {
           {error && <p className="text-red-500 text-xs pb-2.5">{error}</p>}
 
           <button type="submit" className="btn-primary">
-            LOGIN
+            INICIAR SESIÓN
           </button>
 
           <p className="text-[13px] text-slate-800 mt-3">
-            Don't have an account?{" "}
+              ¿No tienes una cuenta?{" "}
             <Link
               className="text-primary font-medium cursor-pointer hover:text-primary/80 hover:underline "
               to="/signUp"
             >
-              Sign Up
+              Registrarse
             </Link>
           </p>
         </form>

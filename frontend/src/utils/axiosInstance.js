@@ -1,5 +1,6 @@
 import axios from "axios";
 import { BASE_URL } from "./apiPaths";
+import { getAuthCookie, removeAuthCookie, isTokenExpired } from "./authUtils";
 
 const axiosInstance = axios.create({
   baseURL: BASE_URL,
@@ -10,11 +11,11 @@ const axiosInstance = axios.create({
   },
 });
 
-// Add a request interceptor to include JWT token if exists
+// Add a request interceptor to include JWT token from cookie
 axiosInstance.interceptors.request.use(
   (config) => {
-    const accessToken = localStorage.getItem("token");
-    if (accessToken) {
+    const accessToken = getAuthCookie();
+    if (accessToken && !isTokenExpired(accessToken)) {
       config.headers.Authorization = `Bearer ${accessToken}`;
     }
     return config;
@@ -28,6 +29,7 @@ axiosInstance.interceptors.response.use(
   (error) => {
     if (error.response) {
       if (error.response.status === 401) {
+        removeAuthCookie();
         window.location.href = "/login";
       } else if (error.response.status === 500) {
         console.error("Server error. Please try again later.");
@@ -38,7 +40,5 @@ axiosInstance.interceptors.response.use(
     return Promise.reject(error);
   },
 );
-
-
 
 export default axiosInstance;

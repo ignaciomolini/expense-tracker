@@ -141,7 +141,7 @@ const Income = () => {
         <Modal
           isOpen={openAddIncomeModal}
           onClose={() => setOpenAddIncomeModal(false)}
-          title="Add Income"
+          title="Agregar Ingreso"
         >
           <AddIncomeForm onAddIncome={handleAddIncome} />
         </Modal>
@@ -149,10 +149,10 @@ const Income = () => {
         <Modal
           isOpen={openDeleteAlert.show}
           onClose={() => setOpenDeleteAlert({ show: false, data: null })}
-          title="Delete Income"
+          title="Eliminar Ingreso"
         >
           <DeleteAlert
-            content="Are you sure you want to delete this income detail?"
+            content="¿Estás seguro de que quieres eliminar este ingreso?"
             onDelete={() => deleteIncome(openDeleteAlert.data)}
           />
         </Modal>

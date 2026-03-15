@@ -36,7 +36,7 @@ const EmojiPickerPopup = ({ icon, onSelect }) => {
             <LuImage />
           )}
         </div>
-        <p className="">{icon ? "Change Icon" : "Pick Icon"}</p>
+        <p className="">{icon ? "Cambiar Icono" : "Seleccionar Icono"}</p>
       </div>
       {isOpen && (
         <div className="relative" ref={pickerRef}>

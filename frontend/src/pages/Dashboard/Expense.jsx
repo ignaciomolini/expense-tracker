@@ -141,7 +141,7 @@ const Expense = () => {
         <Modal
           isOpen={openAddExpenseModal}
           onClose={() => setOpenAddExpenseModal(false)}
-          title="Add Expense"
+          title="Agregar Gasto"
         >
           <AddExpenseForm onAddExpense={handleAddExpense} />
         </Modal>
@@ -149,10 +149,10 @@ const Expense = () => {
         <Modal
           isOpen={openDeleteAlert.show}
           onClose={() => setOpenDeleteAlert({ show: false, data: null })}
-          title="Delete Expense"
+          title="Eliminar Gasto"
         >
           <DeleteAlert
-            content="Are you sure you want to delete this expense detail?"
+            content="¿Estás seguro de que quieres eliminar este gasto?"
             onDelete={() => deleteExpense(openDeleteAlert.data)}
           />
         </Modal>

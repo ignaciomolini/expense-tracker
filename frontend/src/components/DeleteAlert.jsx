@@ -10,7 +10,7 @@ const DeleteAlert = ({ content, onDelete }) => {
           onClick={onDelete}
           className="add-btn add-btn-fill"
         >
-          Delete
+          Eliminar
         </button>
       </div>
     </div>

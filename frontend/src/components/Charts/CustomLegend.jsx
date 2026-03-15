@@ -1,4 +1,5 @@
 const CustomLegend = ({ payload }) => {
+  console.log(payload)
   return (
     <div className="flex flex-wrap justify-center gap-2 mt-4 space-x-6">
       {payload.map((entry, index) => (

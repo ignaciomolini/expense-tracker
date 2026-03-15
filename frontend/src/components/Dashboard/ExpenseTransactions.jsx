@@ -6,9 +6,9 @@ const ExpenseTransactions = ({ transactions, onSeeMore }) => {
   return (
     <div className="card">
       <div className="flex items-center justify-between">
-        <h5 className="text-lg">Expenses</h5>
+        <h5 className="text-lg">Gastos</h5>
         <button onClick={onSeeMore} className="card-btn">
-          See All <LuArrowRight className="text-base" />
+          Ver Todos <LuArrowRight className="text-base" />
         </button>
       </div>
       <div className="mt-6">

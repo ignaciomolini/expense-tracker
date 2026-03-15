@@ -16,14 +16,14 @@ const ExpenseOverview = ({ transactions, onAddExpense }) => {
     <div className="card">
       <div className="flex justify-between items-center">
         <div className="">
-          <h5 className="text-lg">Expense Overview</h5>
+          <h5 className="text-lg">Resumen de Gastos</h5>
           <p className="text-xs text-gray-400 mt-0.5">
-            Track your expenses over time and analyze your spending trends.
+            Analiza tus gastos a lo largo del tiempo y tus tendencias de consumo.
           </p>
         </div>
 
         <button className="add-btn" onClick={onAddExpense}>
-          <LuPlus className="text-lg" />Add Expense
+          <LuPlus className="text-lg" />Agregar Gasto
         </button>
       </div>
       <div className="mt-10">

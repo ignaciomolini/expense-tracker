@@ -22,11 +22,11 @@ const RecentIncomeWithChart = ({ data, totalIncome }) => {
   return (
     <div className="card">
       <div className="flex items-center justify-between">
-        <h5 className="text-lg">Last 60 Days Income</h5>
+        <h5 className="text-lg">Últimos 60 días de Ingresos</h5>
       </div>
       <CustomPieChart
         data={chartData}
-        label="Total Income"
+        label="Ingresos Totales"
         totalAmount={`${totalIncome}`}
         colors={COLORS}
         showTextAnchor

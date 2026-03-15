@@ -28,7 +28,7 @@ const CustomBarChart = ({ data }) => {
           </p>
 
           <p className=" text-gray-600">
-            Amount:{" "}
+            Monto:{" "}
             <span className="font-medium text-gray-900">
               ${payload[0].payload.amount}
             </span>

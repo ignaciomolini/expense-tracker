@@ -11,6 +11,7 @@ import Income from "./pages/Dashboard/Income";
 import Expense from "./pages/Dashboard/Expense";
 import UserProvider from "./context/UserContext";
 import { Toaster } from "react-hot-toast";
+import { getAuthCookie } from "./utils/authUtils";
 
 const App = () => {
   return (
@@ -36,8 +37,8 @@ const App = () => {
 export default App;
 
 const Root = () => {
-  //Check if token exists in localStorage
-  const isAuthenticated = !!localStorage.getItem("token");
+  //Check if token exists in cookie
+  const isAuthenticated = !!getAuthCookie();
 
   //Redirect to dashboard if authenticated, otherwise redirect to login
   return isAuthenticated ? (

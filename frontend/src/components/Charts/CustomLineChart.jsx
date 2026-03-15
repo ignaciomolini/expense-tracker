@@ -27,7 +27,7 @@ const CustomLineChart = ({ data }) => {
           </p>
 
           <p className=" text-gray-600">
-            Amount:{" "}
+            Monto:{" "}
             <span className="font-medium text-gray-900">
               ${payload[0].payload.amount}
             </span>
@@ -41,7 +41,7 @@ const CustomLineChart = ({ data }) => {
   if (!data || data.length === 0) {
     return (
       <div className="flex items-center justify-center h-64 text-gray-500">
-        No data available
+        Data no disponible
       </div>
     );
   }

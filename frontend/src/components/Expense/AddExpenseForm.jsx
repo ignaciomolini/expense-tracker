@@ -25,21 +25,21 @@ const AddExpenseForm = ({ onAddExpense }) => {
       <Input
         value={expense.category}
         onChange={({ target }) => handleChange("category", target.value)}
-        label="Expense Category"
-        placeholder="Food, Transport, Entertainment, etc."
+        label="Categoría de Gasto"
+        placeholder="Comida, Transporte, Entretenimiento, etc."
         type="text"
       />
       <Input
         value={expense.amount}
         onChange={({ target }) => handleChange("amount", target.value)}
-        label="Amount"
+        label="Monto"
         placeholder=""
         type="number"
       />
       <Input
         value={expense.date}
         onChange={({ target }) => handleChange("date", target.value)}
-        label="Date"
+        label="Fecha"
         placeholder=""
         type="date"
       />
@@ -49,7 +49,7 @@ const AddExpenseForm = ({ onAddExpense }) => {
           onClick={() => onAddExpense(expense)}
           className="add-btn add-btn-fill"
         >
-          Add Expense
+          Agregar Gasto
         </button>
       </div>
     </div>

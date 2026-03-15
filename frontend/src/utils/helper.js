@@ -42,3 +42,18 @@ export const prepareChartData = (data = [], type) => {
   }));
   return chartData;
 };
+
+export const translateType = (type) => {
+  switch (type.toLowerCase()) {
+    case "expense":
+      return "Gastos";
+    case "income":
+      return "Ingresos";
+    case "dashboard":
+      return "Panel";
+    case "logout":
+      return "Cerrar sesión";
+    default:
+      return type;
+  }
+};

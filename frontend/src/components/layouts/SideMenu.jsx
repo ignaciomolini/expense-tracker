@@ -3,13 +3,14 @@ import { SIDE_MENU_DATA } from "../../utils/data";
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import CharAvatar from "../Cards/CharAvatar";
+import { translateType } from "../../utils/helper";
+import { removeAuthCookie } from "../../utils/authUtils";
 
 const SideMenu = ({ activeMenu }) => {
   const { user, clearUser } = useContext(UserContext);
   const navigate = useNavigate();
 
   const handleClick = (route) => {
-    console.log(route)
     if (route === "/logout") {
       handleLogout();
       return;
@@ -18,7 +19,7 @@ const SideMenu = ({ activeMenu }) => {
   };
 
   const handleLogout = () => {
-    localStorage.clear();
+    removeAuthCookie();
     clearUser();
     navigate("/login");
   };
@@ -51,7 +52,7 @@ const SideMenu = ({ activeMenu }) => {
           onClick={() => handleClick(item.path)}
         >
           <item.icon className="text-xl" />
-          {item.label}
+          {translateType(item.label)}
         </button>
       ))}
     </div>

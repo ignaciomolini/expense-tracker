@@ -6,9 +6,9 @@ const ExpenseList = ({ transactions, onDelete, onDownload }) => {
   return (
     <div className="card">
       <div className="flex items-center justify-between">
-        <h5 className="text-lg">Expense Categories</h5>
+        <h5 className="text-lg">Categorías de Gastos</h5>
         <button onClick={onDownload} className="card-btn">
-          <LuDownload className="text-base" /> Download
+          <LuDownload className="text-base" /> Descargar
         </button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2">

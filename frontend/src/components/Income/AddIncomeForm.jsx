@@ -25,21 +25,21 @@ const AddIncomeForm = ({ onAddIncome }) => {
       <Input
         value={income.source}
         onChange={({ target }) => handleChange("source", target.value)}
-        label="Income Source"
-        placeholder="Freelance, Salary, etc."
+        label="Fuente de Ingreso"
+        placeholder="Freelance, Salario, etc."
         type="text"
       />
       <Input
         value={income.amount}
         onChange={({ target }) => handleChange("amount", target.value)}
-        label="Amount"
+        label="Monto"
         placeholder=""
         type="number"
       />
       <Input
         value={income.date}
         onChange={({ target }) => handleChange("date", target.value)}
-        label="Date"
+        label="Fecha"
         placeholder=""
         type="date"
       />
@@ -49,7 +49,7 @@ const AddIncomeForm = ({ onAddIncome }) => {
           onClick={() => onAddIncome(income)}
           className="add-btn add-btn-fill"
         >
-          Add Income
+          Agregar Ingreso
         </button>
       </div>
     </div>

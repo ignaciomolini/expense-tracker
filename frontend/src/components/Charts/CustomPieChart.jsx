@@ -27,7 +27,6 @@ const CustomPieChart = ({
           innerRadius={100}
           labelLine={false}
         />
-
         <Tooltip content={CustomTooltip} />
         <Legend content={CustomLegend} />
         {showTextAnchor && (

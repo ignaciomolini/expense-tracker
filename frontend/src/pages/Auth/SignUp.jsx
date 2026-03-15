@@ -9,6 +9,7 @@ import { UserContext } from "../../context/UserContext";
 import axiosInstance from "../../utils/axiosInstance";
 import { API_PATHS } from "../../utils/apiPaths";
 import uploadImage from "../../utils/uploadImage";
+import { setAuthCookie } from "../../utils/authUtils";
 
 const SignUp = () => {
   const [profilePic, setProfilePic] = useState("");
@@ -27,20 +28,20 @@ const SignUp = () => {
     let profileImageUrl = "";
 
     if (!name) {
-      setError("Please enter your name");
+      setError("Por favor ingresa tu nombre");
       return;
     }
     if (!validateEmail(email)) {
-      setError("Please enter a valid email address");
+      setError("Por favor ingresa un email válido");
       return;
     }
     if (password.length < 8) {
-      setError("The password must be at least 8 characters long");
+      setError("La contraseña debe tener al menos 8 caracteres");
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setError("Las contraseñas no coinciden");
       return;
     }
     setError("");
@@ -51,7 +52,6 @@ const SignUp = () => {
         const imgUploadRes = await uploadImage(profilePic);
         profileImageUrl = imgUploadRes.imageUrl || "";
       }
-
       const response = await axiosInstance.post(API_PATHS.AUTH.REGISTER, {
         name,
         email,
@@ -60,7 +60,7 @@ const SignUp = () => {
       });
       const { token, user } = response.data;
       if (token) {
-        localStorage.setItem("token", token);
+        setAuthCookie(token);
         updateUser(user);
         navigate("/dashboard");
       }
@@ -69,7 +69,7 @@ const SignUp = () => {
       if (error.response && error.response.data.message) {
         setError(error.response.data.message);
       } else {
-        setError("Something went wrong. Please try again later.");
+        setError("Algo salió mal. Por favor intenta más tarde.");
       }
     }
   };
@@ -77,9 +77,9 @@ const SignUp = () => {
   return (
     <AuthLayout>
       <div className="lg:w-[70%] h-3/4 md:h-full flex flex-col justify-center">
-        <h3 className="text-xl font-semibold text-black">Create an account</h3>
+        <h3 className="text-xl font-semibold text-black">Crear una cuenta</h3>
         <p className="text-xs text-slate-700 mt-[5px] mb-6">
-          Join us today by entering your details below.
+          Únete hoy ingresando tus datos abajo.
         </p>
 
         <ProfilePhotoSelector image={profilePic} setImage={setProfilePic} />
@@ -88,30 +88,30 @@ const SignUp = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Input
               type="text"
-              placeholder="John"
-              label="Full Name"
+              placeholder="Juan Gonzalez"
+              label="Nombre Completo"
               value={name}
               onChange={({ target }) => setName(target.value)}
             />
             <Input
               type="text"
-              placeholder="john@example.com"
-              label="Email address"
+              placeholder="juan@ejemplo.com"
+              label="Dirección de correo"
               value={email}
               onChange={({ target }) => setEmail(target.value)}
             />
 
             <Input
               type="password"
-              placeholder="Min 8 Characters"
-              label="Password"
+              placeholder="Min 8 caracteres"
+              label="Contraseña"
               value={password}
               onChange={({ target }) => setPassword(target.value)}
             />
             <Input
               type="password"
-              placeholder="Min 8 Characters"
-              label="Confirm Password"
+              placeholder="Min 8 caracteres"
+              label="Confirmar Contraseña"
               value={confirmPassword}
               onChange={({ target }) => setConfirmPassword(target.value)}
             />
@@ -119,16 +119,16 @@ const SignUp = () => {
             {error && <p className="text-red-500 text-xs pb-2.5">{error}</p>}
           </div>
           <button type="submit" className="btn-primary">
-            SIGN UP
+            REGISTRARSE
           </button>
 
           <p className="text-[13px] text-slate-800 mt-3">
-            Already have an account?{" "}
+            ¿Ya tienes una cuenta?{" "}
             <Link
               className="text-primary font-medium cursor-pointer hover:text-primary/80 hover:underline "
               to="/login"
             >
-              Login
+              Iniciar Sesión
             </Link>
           </p>
         </form>

@@ -52,19 +52,19 @@ const Home = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <InfoCard
             icon={<IoMdCard />}
-            label="Total Balance"
+            label="Balance Total"
             value={addThousandsSeparator(dashboardData?.totalBalance || 0)}
             color="bg-primary"
           />
           <InfoCard
             icon={<LuWalletMinimal />}
-            label="Total income"
+            label="Ingresos Totales"
             value={addThousandsSeparator(dashboardData?.totalIncome || 0)}
             color="bg-orange-500"
           />
           <InfoCard
             icon={<LuHandCoins />}
-            label="Total expenses"
+            label="Gastos Totales"
             value={addThousandsSeparator(dashboardData?.totalExpense || 0)}
             color="bg-red-500"
           />
