@@ -1,3 +1,5 @@
+import moment from "moment";
+
 export const validateEmail = (email) => {
   const re =
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -13,6 +15,7 @@ export const getInitials = (name) => {
   }
   return initials.toUpperCase();
 };
+
 export const addThousandsSeparator = (number) => {
   if (number === null || isNaN(number)) return "";
   const [integerPart, fractionPart] = number.toString().split(".");
@@ -24,4 +27,18 @@ export const addThousandsSeparator = (number) => {
   return fractionPart
     ? `${formattedIntegerPart}.${fractionPart}`
     : formattedIntegerPart;
+};
+
+export const prepareChartData = (data = [], type) => {
+  const sortedData = [...data].sort(
+    (a, b) => new Date(a.date) - new Date(b.date),
+  );
+  const typeKey = type === "expense" ? "category" : "source";
+
+  const chartData = sortedData.map((item) => ({
+    month: moment(item?.date).format("DD/MM/YYYY"),
+    [typeKey]: item?.[typeKey],
+    amount: item?.amount,
+  }));
+  return chartData;
 };
